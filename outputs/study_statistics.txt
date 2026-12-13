@@ -1,0 +1,49 @@
+Mathematics & Statistics for Machine Learning – Study-time Statistics (Week 2)
+==============================================================================
+
+Study-hour descriptive statistics:
+  Mean: 2.812500
+  Median: 2.750000
+  Population Variance: 1.558594
+  Sample Variance: 1.781250
+  Population Standard Deviation: 1.248437
+  Sample Standard Deviation: 1.334635
+
+Study hours vs. student marks (paired observations):
+  (1 hours, 42 marks); (1.5 hours, 48 marks); (2 hours, 55 marks); (2.5 hours, 62 marks); (3 hours, 68 marks); (3.5 hours, 74 marks); (4 hours, 81 marks); (5 hours, 88 marks)
+  Dot product: 1606.000000
+  Sample covariance: 21.303571
+  Correlation: 0.994997
+Sample covariance matrix (rows/columns: study hours, student marks):
+[[  1.78125   21.303571]
+ [ 21.303571 257.357143]]
+Correlation matrix (rows/columns: study hours, student marks):
+[[1.       0.994997]
+ [0.994997 1.      ]]
+
+Gradient descent for quiz-mark prediction (1000 iterations):
+Features were standardized; quiz marks remain in their original units.
+  Learning rate 0.01: final MSE = 2.247494; slope = 14.931176; intercept = 64.750000
+  Learning rate 0.1: final MSE = 2.247494; slope = 14.931176; intercept = 64.750000
+
+Outlier experiment (last study-hour value changed from 5 to 25):
+  Before:
+  Mean: 2.812500
+  Median: 2.750000
+  Population Variance: 1.558594
+  Sample Variance: 1.781250
+  Population Standard Deviation: 1.248437
+  Sample Standard Deviation: 1.334635
+  After:
+  Mean: 5.312500
+  Median: 2.750000
+  Population Variance: 56.246094
+  Sample Variance: 64.281250
+  Population Standard Deviation: 7.499740
+  Sample Standard Deviation: 8.017559
+
+Constant-vector experiment (population statistics):
+  Values: [5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0]
+  Variance: 0.000000
+  Standard deviation: 0.000000
+  Correlation with quiz marks: undefined (zero standard deviation)

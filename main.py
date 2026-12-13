@@ -86,10 +86,14 @@ def main():
         constant_correlation = np.corrcoef(constant_values, quiz_marks)[0, 1]
 
     lines = [PROJECT_TITLE, "=" * len(PROJECT_TITLE), "", "Study-hour descriptive statistics:", format_summary(study_summary), "",
-             f"Dot product (study hours · quiz marks): {dot_product:.6f}",
-             "Sample covariance matrix (rows/columns: study hours, quiz marks):",
+             "Study hours vs. student marks (paired observations):",
+             "  " + "; ".join(f"({hours:g} hours, {marks:g} marks)" for hours, marks in zip(study_hours, quiz_marks)),
+             f"  Dot product: {dot_product:.6f}",
+             f"  Sample covariance: {covariance_matrix[0, 1]:.6f}",
+             f"  Correlation: {correlation_matrix[0, 1]:.6f}",
+             "Sample covariance matrix (rows/columns: study hours, student marks):",
              np.array2string(covariance_matrix, precision=6),
-             "Correlation matrix (rows/columns: study hours, quiz marks):",
+             "Correlation matrix (rows/columns: study hours, student marks):",
              np.array2string(correlation_matrix, precision=6), "",
              "Gradient descent for quiz-mark prediction (1000 iterations):",
              "Features were standardized; quiz marks remain in their original units."]
@@ -118,6 +122,18 @@ def main():
     plt.legend()
     plt.tight_layout()
     plt.savefig(OUTPUT_FOLDER / "gradient_descent_loss.png", dpi=160)
+    plt.close()
+
+    # Show only the observed study-hour and student-mark pairs.
+    plt.figure(figsize=(8, 5.5))
+    plt.scatter(study_hours, quiz_marks, color="#3157a4", label="Observed pairs")
+    plt.xlabel("Study hours per day")
+    plt.ylabel("Quiz marks")
+    plt.title("Study Hours vs. Student Marks")
+    plt.grid(True, alpha=0.3)
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig(OUTPUT_FOLDER / "study_hours_vs_student_marks.png", dpi=160)
     plt.close()
 
 
