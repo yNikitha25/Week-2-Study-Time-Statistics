@@ -1,0 +1,9 @@
+Guided practices 2.1–2.8 (computed outputs)
+2.1 Weighted score: 10.500000; changed third feature to 3: 6.500000
+2.2 AB: [[8, 11], [6, 15]]; BA: [[4, 11], [2, 19]]
+2.3 P(mobile and failed): 0.100000; P(failed | mobile): 0.400000; after 12 more mobile successes: 0.250000
+2.4 Sample mean: 120.000000 ms; after adding 300 ms: 150.000000 ms
+2.5 Mean: 6.000000; population variance: 9.000000; sample variance: 12.000000; population SD: 3.000000; shifted mean: 16.000000; shifted population variance: 9.000000
+2.6 corr(x, x squared): 0.000000; corr(x, 3x): 1.000000
+2.7 finite difference h=0.01: 12.0601; exact derivative: 12.0000; finite difference h=0.1: 12.6100
+2.8 rate=0.25 (weight, loss): [(4.0, 16.0), (2.0, 4.0), (1.0, 1.0)]; rate=1.0: [(-8.0, 64.0), (8.0, 64.0)]
